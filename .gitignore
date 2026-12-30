@@ -7,3 +7,5 @@ xsim.dir/
 .Xil/
 *.wdb
 __pycache__/
+
+runs/
