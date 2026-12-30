@@ -1,0 +1,5 @@
+$ iverilog -o /tmp/tb_des_core.vvp tb/tb_des_core.v rtl/*.v && vvp /tmp/tb_des_core.vvp
+PASS: all 20 encrypt + 20 decrypt tests correct
+Example: key 133457799BBCDFF1, 0123456789ABCDEF -> 85e813540f0ab405
+tb/tb_des_core.v:62: $finish called at 7210000 (1ps)
+EXIT=0

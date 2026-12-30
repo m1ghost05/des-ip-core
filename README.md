@@ -10,7 +10,7 @@ Mini-project for EDA for Circuit. Supervisor: Dr. Bakiri Mohammed.
 |---|---|
 | RTL | Complete |
 | Simulation (Icarus Verilog) | All testbenches pass |
-| FPGA (XC7S50) | Synthesis only, not tested on hardware |
+| FPGA (XC7S50) | openXC7 PnR complete (160.69 MHz, PASS at 100 MHz), not tested on hardware |
 | ASIC (IHP SG13G2) | Complete, DRC, LVS and antenna pass |
 | Report | [docs/DES_IEEE_report.pdf](docs/DES_IEEE_report.pdf) |
 
@@ -52,9 +52,15 @@ Set `key`, `data_in` and `mode` (0 encrypt, 1 decrypt), then pulse `start` for o
 
 ![Decryption waveform](docs/img/wave_decrypt.png)
 
-## FPGA synthesis
+## FPGA synthesis and implementation
 
-Yosys 0.33, `synth_xilinx`, core and wrapper: 501 LUTs, 166 flip-flops, 9 CARRY4, 3 I/O pins. No place-and-route, timing analysis or board test.
+openXC7 flow (Yosys 0.33 `synth_xilinx -flatten -family xc7` + `nextpnr-xilinx` `0eae9fb` on `xc7s50csga324-1`, `fpga/boolean.xdc`). Not tested on a physical board.
+
+- Yosys synthesis: 501 LUTs (LUT2–LUT6), 166 flip-flops, 9 CARRY4, 50 MUXF7, 4 MUXF8, 3 I/O pins (2 IBUF, 1 OBUF), 1 BUFG.
+- `nextpnr-xilinx` place-and-route: 581/65200 `SLICE_LUTX` (0%, incl. 80 LUT1), 166/65200 `SLICE_FFX` (0%), 9/8150 `CARRY4` (0%), 54/25450 `SELMUX2_1` (0%), 1/32 `BUFGCTRL` (3%), 3/490 `PAD` (0%), 0 BRAM, 0 DSP.
+- Post-route timing: `u_des.clk` max frequency **160.69 MHz (PASS at 100.00 MHz)**; critical path 6.2 ns (0.9 ns logic, 5.3 ns routing).
+
+Reports and logs are in [fpga/results/](fpga/results/) (see [fpga/results/summary.md](fpga/results/summary.md)).
 
 ## ASIC
 

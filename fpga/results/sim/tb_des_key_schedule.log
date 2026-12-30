@@ -1,0 +1,6 @@
+$ iverilog -o /tmp/tb_des_key_schedule.vvp tb/tb_des_key_schedule.v rtl/*.v && vvp /tmp/tb_des_key_schedule.vvp
+PASS encrypt: all 16 subkeys correct
+PASS decrypt: all 16 subkeys correct
+ALL TESTS PASSED
+tb/tb_des_key_schedule.v:75: $finish called at 370000 (1ps)
+EXIT=0

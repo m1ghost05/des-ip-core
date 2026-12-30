@@ -1,0 +1,9 @@
+$ iverilog -o /tmp/tb_des_simple.vvp tb/tb_des_simple.v rtl/*.v && vvp /tmp/tb_des_simple.vvp
+PASS IP = cc00ccfff0aaf0aa
+PASS FP(IP) = 0123456789abcdef
+PASS FP(IP) 2 = fedcba9876543210
+PASS E(R0) = 00007a15557a1555
+PASS P = 00000000234aa9bb
+ALL TESTS PASSED
+tb/tb_des_simple.v:45: $finish called at 4000 (1ps)
+EXIT=0

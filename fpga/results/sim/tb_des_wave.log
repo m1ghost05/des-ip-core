@@ -1,0 +1,6 @@
+$ iverilog -o /tmp/tb_des_wave.vvp tb/tb_des_wave.v rtl/*.v && vvp /tmp/tb_des_wave.vvp
+VCD info: dumpfile des_wave.vcd opened for output.
+mode=0 in=0123456789abcdef out=85e813540f0ab405
+mode=1 in=85e813540f0ab405 out=0123456789abcdef
+tb/tb_des_wave.v:29: $finish called at 390000 (1ps)
+EXIT=0

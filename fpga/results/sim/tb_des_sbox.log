@@ -1,0 +1,8 @@
+$ iverilog -o /tmp/tb_des_sbox.vvp tb/tb_des_sbox.v rtl/*.v && vvp /tmp/tb_des_sbox.vvp
+PASS S-boxes = 5c82b597
+PASS S1 alone = 00000005
+PASS S8 alone = 00000007
+PASS zeros = efa72c4d
+ALL TESTS PASSED
+tb/tb_des_sbox.v:37: $finish called at 2000 (1ps)
+EXIT=0
