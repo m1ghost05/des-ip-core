@@ -1,9 +1,8 @@
 # DES IP Core: Specification
 
-**Module:** EDA for Circuit, 4th-Year Master (Microelectronics NSNN)
+**Module:** EDA for Circuit
 **Supervisor:** Dr. Bakiri Mohammed
-**Author:** Hamdi Pacha Mouad
-**Version:** 0.1 (draft)
+**Version:** 1.0
 
 ## 1. Overview
 
@@ -52,15 +51,15 @@ Round function: `f(R, K) = P(S(E(R) XOR K))`, then `L' = R`, `R' = L XOR f(R, K)
 ## 5. Architecture
 
 - **Iterative design:** one Feistel round per clock cycle.
-- Latency: about 16 cycles per block, plus load and output.
+- Latency: 17 clock cycles from the start pulse to done.
 - Main parts: control FSM, key schedule, round datapath, IP/FP.
 - Possible later upgrade: pipelined version for higher throughput.
 
 ## 6. Target Platforms
 
-- **FPGA:** Sipeed Tang Nano 1K (Gowin GW1NZ-LV1): 1152 LUT4, 864 FF, 72 Kbit B-SRAM, onboard USB-C JTAG programmer
-- **Tools:** TBD (simulator, synthesis tool)
-- **ASIC:** TBD (flow and technology)
+- **FPGA:** Real Digital Boolean board (Spartan-7 XC7S50), synthesis only
+- **Tools:** Icarus Verilog (simulation), Yosys (FPGA synthesis)
+- **ASIC:** LibreLane, IHP SG13G2 130 nm
 
 ## 7. Verification Plan
 
@@ -82,7 +81,7 @@ Tests:
 
 - RTL (Verilog) and testbenches
 - Simulation results
-- FPGA implementation results
+- FPGA synthesis results
 - ASIC implementation results
 - Git repository: https://github.com/m1ghost05/des-ip-core
 - IEEE-format technical report

@@ -2,7 +2,7 @@
 
 Verilog implementation of the Data Encryption Standard (FIPS 46-3): 64-bit block, encryption and decryption, one Feistel round per clock cycle.
 
-Mini-project for EDA for Circuit, 4th-year Master (Microelectronics, NSNN). Author: Hamdi Pacha Mouad. Supervisor: Dr. Bakiri Mohammed.
+Mini-project for EDA for Circuit. Supervisor: Dr. Bakiri Mohammed.
 
 ## Status
 
@@ -10,16 +10,17 @@ Mini-project for EDA for Circuit, 4th-year Master (Microelectronics, NSNN). Auth
 |---|---|
 | RTL | Complete |
 | Simulation (Icarus Verilog) | All testbenches pass |
-| FPGA (Tang Nano 1K) | Not started |
-| ASIC | Not started |
-| IEEE report | Not started |
+| FPGA (XC7S50) | Synthesis only, not tested on hardware |
+| ASIC (IHP SG13G2) | Complete, DRC, LVS and antenna pass |
+| Report | [docs/DES_IEEE_report.pdf](docs/DES_IEEE_report.pdf) |
 
 ## Layout
 
 - `rtl/`: core (`des_core.v`), key schedule, S-boxes, IP, FP, E, P
 - `tb/`: unit testbenches, full-core test, waveform testbench
 - `docs/`: specification, roadmap, task schedule, resources, figures
-- `py/`, `vectors/`, `fpga/`, `asic/`: to be filled
+- `fpga/`: self-test wrapper and pins for the Boolean board
+- `asic/`: LibreLane configuration and metrics
 
 ## Run
 
@@ -50,3 +51,23 @@ Set `key`, `data_in` and `mode` (0 encrypt, 1 decrypt), then pulse `start` for o
 ![Encryption waveform](docs/img/wave_encrypt.png)
 
 ![Decryption waveform](docs/img/wave_decrypt.png)
+
+## FPGA synthesis
+
+Yosys 0.33, `synth_xilinx`, core and wrapper: 501 LUTs, 166 flip-flops, 9 CARRY4, 3 I/O pins. No place-and-route, timing analysis or board test.
+
+## ASIC
+
+```sh
+librelane --pdk ihp-sg13g2 asic/config.json
+```
+
+| Metric (20 ns clock, default constraints) | Value |
+|---|---|
+| Die area | 51,714 µm² |
+| Standard-cell area without fill | 29,330 µm² |
+| Utilization | 69.6 % |
+| Worst setup / hold slack | +10.78 / +0.11 ns |
+| Estimated total power | 3.41 mW |
+
+![ASIC layout](docs/img/asic_layout.png)
