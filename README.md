@@ -21,6 +21,8 @@ Mini-project for EDA for Circuit. Supervisor: Dr. Bakiri Mohammed.
 - `docs/`: specification, roadmap, task schedule, resources, figures
 - `fpga/`: self-test wrapper and pins for the Boolean board
 - `asic/`: LibreLane configuration and metrics
+- `py/`: reference vector generator (needs `pip install pycryptodome`)
+- `vectors/`: 100 reference test vectors
 
 ## Run
 
@@ -30,6 +32,13 @@ Run from the repository root.
 for t in simple sbox key_schedule core; do
   iverilog -o t_$t.vvp tb/tb_des_$t.v rtl/*.v && vvp t_$t.vvp
 done
+```
+
+Reference vectors:
+
+```sh
+python3 py/gen_vectors.py
+iverilog -o vec.vvp tb/tb_des_vectors.v rtl/*.v && vvp vec.vvp
 ```
 
 Waveforms:
