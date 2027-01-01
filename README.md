@@ -10,7 +10,7 @@ Mini-project for EDA for Circuit. Supervisor: Dr. Bakiri Mohammed.
 |---|---|
 | RTL | Complete |
 | Simulation (Icarus Verilog) | All testbenches pass |
-| FPGA (XC7S50) | openXC7 PnR complete (160.69 MHz, PASS at 100 MHz), not tested on hardware |
+| FPGA (XC7S50) | openXC7 PnR complete (160.69 MHz, PASS at 100 MHz), self-test passed on the board (LED0 blinking) |
 | ASIC (IHP SG13G2) | Complete, DRC, LVS and antenna pass |
 | Report | [docs/DES_IEEE_report.pdf](docs/DES_IEEE_report.pdf) |
 
@@ -63,7 +63,7 @@ Set `key`, `data_in` and `mode` (0 encrypt, 1 decrypt), then pulse `start` for o
 
 ## FPGA synthesis and implementation
 
-openXC7 flow (Yosys 0.33 `synth_xilinx -flatten -family xc7` + `nextpnr-xilinx` `0eae9fb` on `xc7s50csga324-1`, `fpga/boolean.xdc`). Not tested on a physical board.
+openXC7 flow (Yosys 0.33 `synth_xilinx -flatten -family xc7` + `nextpnr-xilinx` `0eae9fb` on `xc7s50csga324-1`, `fpga/boolean.xdc`). The self-test passed on the board (LED0 blinking).
 
 - Yosys synthesis: 501 LUTs (LUT2–LUT6), 166 flip-flops, 9 CARRY4, 50 MUXF7, 4 MUXF8, 3 I/O pins (2 IBUF, 1 OBUF), 1 BUFG.
 - `nextpnr-xilinx` place-and-route: 581/65200 `SLICE_LUTX` (0%, incl. 80 LUT1), 166/65200 `SLICE_FFX` (0%), 9/8150 `CARRY4` (0%), 54/25450 `SELMUX2_1` (0%), 1/32 `BUFGCTRL` (3%), 3/490 `PAD` (0%), 0 BRAM, 0 DSP.

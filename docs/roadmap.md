@@ -7,7 +7,7 @@
 | Simulation and waveforms | Done |
 | FPGA synthesis | Done |
 | FPGA place-and-route (openXC7) | Done |
-| FPGA board test | Not done |
+| FPGA board self-test | Done |
 | ASIC flow (IHP SG13G2) | Done |
 | IEEE report | Done |
 | Simulation demo | To do |

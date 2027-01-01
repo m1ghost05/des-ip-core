@@ -57,7 +57,7 @@ Round function: `f(R, K) = P(S(E(R) XOR K))`, then `L' = R`, `R' = L XOR f(R, K)
 
 ## 6. Target Platforms
 
-- **FPGA:** Real Digital Boolean board (Spartan-7 XC7S50), placed and routed, not tested on hardware
+- **FPGA:** Real Digital Boolean board (Spartan-7 XC7S50), placed and routed, self-test passed on the board
 - **Tools:** Icarus Verilog (simulation), Yosys and nextpnr-xilinx (FPGA)
 - **ASIC:** LibreLane, IHP SG13G2 130 nm
 
